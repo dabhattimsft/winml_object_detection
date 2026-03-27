@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows10.0.22621.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <WindowsAppSdkSelfContained>true</WindowsAppSdkSelfContained>
+    <Platforms>x86;x64;ARM64</Platforms>
+    <RuntimeIdentifiers>win-x86;win-x64;win-arm64</RuntimeIdentifiers>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.*" />
+    <PackageReference Include="MSTest.TestAdapter" Version="3.*" />
+    <PackageReference Include="MSTest.TestFramework" Version="3.*" />
+    <PackageReference Include="coverlet.collector" Version="6.*" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.ML" Version="1.8.*" />
+  </ItemGroup>
+
+  <!-- Link source files to test without WinUI dependency -->
+  <ItemGroup>
+    <Compile Include="..\WinMLObjectDetection\Models\DetectionResult.cs" Link="Linked\DetectionResult.cs" />
+    <Compile Include="..\WinMLObjectDetection\Services\ObjectDetectionService.cs" Link="Linked\ObjectDetectionService.cs" />
+    <Compile Include="..\WinMLObjectDetection\Services\ExecutionProviderService.cs" Link="Linked\ExecutionProviderService.cs" />
+  </ItemGroup>
+</Project>
